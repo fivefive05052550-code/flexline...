@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // โครงสร้าง Flex Message ที่ถูกต้องสำหรับการส่งผ่าน shareTargetPicker
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                "type": "carousel",
+                "contents": [
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://image2url.com/r2/default/images/1768927293799-71ffe8b0-32cb-4673-bcf2-c2c3f18bc84a.jpg",
+                            "size": "full",
+                            "aspectRatio": "20:13",
+                            "aspectMode": "cover"
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำหนังสือ",
+                                    "weight": "bold",
+                                    "size": "xl"
+                                }
+                            ]
+                        },
+                        "footer": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "button",
+                                    "style": "link",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": ".",
+                                        "uri": "https://liff.line.me/2008934085-wCFcZ9IU"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://image2url.com/r2/default/images/1768921512701-e3fea66f-a5ea-4802-84a1-381c2ccddd3a.jpg",
+                            "size": "full",
+                            "aspectRatio": "20:13",
+                            "aspectMode": "cover"
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "คู่มือ Coding Python",
+                                    "weight": "bold",
+                                    "size": "lg"
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "เล่มที่ 1",
+                                    "size": "sm",
+                                    "color": "#666666"
+                                }
+                            ]
+                        },
+                        "footer": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "button",
+                                    "style": "link",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "อ่านเพิ่มเติม",
+                                        "uri": "https://youtube.com/shorts/B749Yq9WQi4?si=VFcedOZly3x5xxf5"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://image2url.com/r2/default/images/1768921563456-2f15629d-3e95-4a6d-9837-f48ccdb006cb.jpg",
+                            "size": "full",
+                            "aspectRatio": "20:13",
+                            "aspectMode": "cover"
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "พูดภาษาอังกฤษฉบับสมบูรณ์",
+                                    "weight": "bold",
+                                    "size": "lg"
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "เล่มที่ 2",
+                                    "size": "sm",
+                                    "color": "#666666"
+                                }
+                            ]
+                        },
+                        "footer": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "button",
+                                    "style": "link",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "ดูหนังสือ",
+                                        "uri": "https://youtube.com/shorts/QdV_ueSxEzo?si=-X0pormsutjxp1Bk"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://image2url.com/r2/default/images/1768921705671-4e700a1c-ac89-4a70-bbe6-32e99ca2ca96.jpg",
+                            "size": "full",
+                            "aspectRatio": "20:13",
+                            "aspectMode": "cover"
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "ภาษาอังกฤษที่ไหนก็เอาอยู่",
+                                    "weight": "bold",
+                                    "size": "lg"
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "เล่มที่ 3",
+                                    "size": "sm",
+                                    "color": "#666666"
+                                }
+                            ]
+                        },
+                        "footer": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "button",
+                                    "style": "link",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "รายละเอียด",
+                                        "uri": "https://youtube.com/shorts/EwZYNz5mDLo?si=gkzWJupHQHKFK5La"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // เริ่มต้น LIFF ID
+                await liff.init({ liffId: "2008934085-wCFcZ9IU" });  
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("API shareTargetPicker ไม่รองรับ หรือยังไม่ได้เปิดใช้งานใน LINE Developers Console");
+                }
+
+                document.getElementById("loadingMsg").style.display = "none";
+
+                // ส่ง Flex Message ในรูปแบบ Array [flexMessage]
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    // กรณีผู้ใช้ปิดหน้าจอเลือกเพื่อน หรือกดยกเลิก
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error("Share Error:", err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาดในการแชร์: <br> ${err.message || 'ไม่ทราบสาเหตุ'}`;
+                displayMessage('errorMsg'); 
+                // ไม่ต้องรีบปิด window เพื่อให้คนเขียนโค้ดเห็น error
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
